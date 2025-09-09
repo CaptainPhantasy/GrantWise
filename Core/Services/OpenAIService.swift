@@ -2,47 +2,37 @@
 //  OpenAIService.swift
 //  GrantWise
 //
-//  Secure API wrapper for OpenAI integration
+//  Secure API wrapper for OpenAI integration with comprehensive error handling
 //
 
 import Foundation
+import SwiftUI
 
 // MARK: - OpenAI Service
 @MainActor
 class OpenAIService: ObservableObject {
     static let shared = OpenAIService()
     
-    private let apiKey: String
-    private let model: String
+    @Published var isAvailable = false
+    @Published var isOfflineMode = false
+    
     private let baseURL = "https://api.openai.com/v1/chat/completions"
+    private var currentConfiguration: OpenAIConfiguration?
     
     private init() {
-        var tempApiKey = ""
-        var tempModel = "gpt-4o-mini"
+        refreshConfiguration()
+    }
+    
+    private func refreshConfiguration() {
+        currentConfiguration = APIConfiguration.shared.getOpenAIConfiguration()
+        isAvailable = currentConfiguration != nil
+        isOfflineMode = !isAvailable
         
-        // Load from environment or plist
-        if let path = Bundle.main.path(forResource: ".env", ofType: nil),
-           let contents = try? String(contentsOfFile: path) {
-            let lines = contents.components(separatedBy: .newlines)
-            for line in lines {
-                if line.starts(with: "OPENAI_API_KEY=") {
-                    tempApiKey = String(line.dropFirst(15))
-                } else if line.starts(with: "OPENAI_MODEL=") {
-                    tempModel = String(line.dropFirst(13))
-                }
-            }
+        if !isAvailable {
+            print("⚠️ OpenAI service not available - API key status: \(APIConfiguration.shared.validateOpenAIKey())")
+        } else {
+            print("✅ OpenAI service configured and available")
         }
-        
-        // Use environment variables as fallback
-        if tempApiKey.isEmpty {
-            tempApiKey = ProcessInfo.processInfo.environment["OPENAI_API_KEY"] ?? ""
-        }
-        if tempModel.isEmpty {
-            tempModel = ProcessInfo.processInfo.environment["OPENAI_MODEL"] ?? "gpt-4o-mini"
-        }
-        
-        self.apiKey = tempApiKey
-        self.model = tempModel
     }
     
     // Generate grant section
@@ -51,6 +41,16 @@ class OpenAIService: ObservableObject {
         userInput: String,
         grantDetails: Grant
     ) async throws -> String {
+        
+        // Check if service is available
+        guard let config = currentConfiguration else {
+            throw GrantWiseError.apiKeyInvalid
+        }
+        
+        // Check subscription requirements
+        if !PurchaseManager.shared.checkFeatureAccess(.aiProposalGeneration) {
+            throw GrantWiseError.subscriptionRequired
+        }
         
         let prompt = PromptLibrary.shared.getPrompt(for: type)
         let systemMessage = """
@@ -61,9 +61,9 @@ class OpenAIService: ObservableObject {
         
         let userMessage = """
         Grant Details:
-        - Funder: \(grantDetails.funder)
-        - Amount: \(grantDetails.fundingAmountRange)
-        - Focus: \(grantDetails.summary)
+        - Funder: \(grantDetails.funder ?? "Unknown")
+        - Amount: \(grantDetails.fundingAmountRange ?? "Not specified")
+        - Focus: \(grantDetails.summary ?? "Not specified")
         
         User Input: \(userInput)
         
@@ -71,7 +71,7 @@ class OpenAIService: ObservableObject {
         """
         
         let requestBody: [String: Any] = [
-            "model": model,
+            "model": config.model,
             "messages": [
                 ["role": "system", "content": systemMessage],
                 ["role": "user", "content": prompt + "\n\n" + userMessage]
@@ -80,21 +80,114 @@ class OpenAIService: ObservableObject {
             "temperature": 0.7
         ]
         
-        var request = URLRequest(url: URL(string: baseURL)!)
-        request.httpMethod = "POST"
-        request.setValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
+        do {
+            var request = URLRequest(url: URL(string: baseURL)!)
+            request.httpMethod = "POST"
+            request.setValue("Bearer \(config.apiKey)", forHTTPHeaderField: "Authorization")
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.setValue("GrantWise/\(AppConfig.appVersion)", forHTTPHeaderField: "User-Agent")
+            request.timeoutInterval = AppConfig.API.timeoutInterval
+            request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
+            
+            let (data, response) = try await URLSession.shared.data(for: request)
+            
+            guard let httpResponse = response as? HTTPURLResponse else {
+                throw GrantWiseError.networkError(0)
+            }
+            
+            // Handle different HTTP status codes
+            switch httpResponse.statusCode {
+            case 200:
+                let result = try JSONDecoder().decode(OpenAIResponse.self, from: data)
+                guard let content = result.choices.first?.message.content, !content.isEmpty else {
+                    throw GrantWiseError.aiGenerationFailed("Empty response from AI service")
+                }
+                return content
+                
+            case 401:
+                throw GrantWiseError.apiKeyInvalid
+                
+            case 429:
+                throw GrantWiseError.quotaExceeded
+                
+            case 400..<500:
+                throw GrantWiseError.invalidRequest
+                
+            case 500..<600:
+                throw GrantWiseError.networkError(httpResponse.statusCode)
+                
+            default:
+                throw GrantWiseError.networkError(httpResponse.statusCode)
+            }
+            
+        } catch let error as GrantWiseError {
+            throw error
+        } catch {
+            if (error as NSError).code == NSURLErrorNotConnectedToInternet {
+                throw GrantWiseError.networkUnavailable
+            }
+            throw GrantWiseError.aiGenerationFailed(error.localizedDescription)
+        }
+    }
+    
+    // Generate demo content for offline mode
+    func generateDemoContent(for type: SectionType) -> String {
+        switch type {
+        case .projectDescription:
+            return "This is a demo project description. In offline mode, AI generation is not available. Please connect to the internet and ensure your OpenAI API key is configured to generate custom content."
+            
+        case .needsStatement:
+            return "This is a demo needs statement. To generate personalized content based on your grant requirements, please configure your API settings and connect to the internet."
+            
+        case .goals:
+            return "This is a demo goals section. AI-powered generation requires an active internet connection and valid API configuration."
+            
+        case .methodology:
+            return "This is a demo methodology section. Custom AI generation is available with a premium subscription and valid API setup."
+            
+        case .evaluation:
+            return "This is a demo evaluation section. Connect to the internet and upgrade to premium for AI-powered grant writing assistance."
+            
+        case .budget:
+            return "This is a demo budget narrative. Professional AI assistance requires internet connectivity and API configuration."
+            
+        case .timeline:
+            return "This is a demo timeline section. Upgrade to premium and ensure internet connectivity for AI-generated content."
+            
+        case .sustainability:
+            return "This is a demo sustainability section. AI features are available with premium subscription and valid API setup."
         
-        let (data, response) = try await URLSession.shared.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse,
-              httpResponse.statusCode == 200 else {
-            throw OpenAIError.requestFailed
+        @unknown default:
+            return "This is demo content for the selected section. AI features require internet connectivity and valid API configuration."
+        }
+    }
+    
+    // Public method to check service availability
+    func checkServiceAvailability() -> (available: Bool, reason: String?) {
+        if !isAvailable {
+            let keyStatus = APIConfiguration.shared.validateOpenAIKey()
+            switch keyStatus {
+            case .missing:
+                return (false, "OpenAI API key is not configured")
+            case .invalid:
+                return (false, "OpenAI API key is invalid")
+            case .valid:
+                return (false, "OpenAI service is temporarily unavailable")
+            case .partial:
+                return (false, "OpenAI configuration is incomplete")
+            }
         }
         
-        let result = try JSONDecoder().decode(OpenAIResponse.self, from: data)
-        return result.choices.first?.message.content ?? ""
+        if !PurchaseManager.shared.checkFeatureAccess(.aiProposalGeneration) {
+            return (false, "AI features require a premium subscription")
+        }
+        
+        return (true, nil)
+    }
+    
+    // Refresh configuration when API keys are updated
+    func refreshAPIConfiguration() {
+        refreshConfiguration()
     }
 }
 
@@ -111,26 +204,20 @@ struct OpenAIResponse: Codable {
     }
 }
 
-enum OpenAIError: Error {
-    case requestFailed
-    case invalidResponse
-    case noContent
-}
 
 // MARK: - Security Note
 /*
  ⚠️ IMPORTANT SECURITY NOTES:
  
- 1. The API key in .env is exposed in this conversation
- 2. Before production:
-    - Regenerate the API key
-    - Store in Keychain or secure backend
-    - Never commit keys to git
-    - Use environment-specific keys
+ 1. API keys are now managed through APIConfiguration class
+ 2. Keys are validated before use
+ 3. Proper error handling for missing/invalid keys
+ 4. Graceful degradation to offline mode
+ 5. User-friendly error messages
  
- 3. For App Store submission:
-    - Keys must not be in the binary
-    - Use a proxy backend service
-    - Implement rate limiting
-    - Add usage monitoring
+ For production deployment:
+ - Store keys securely (Keychain, secure backend)
+ - Implement rate limiting
+ - Add usage monitoring
+ - Use environment-specific keys
  */

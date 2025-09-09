@@ -26,8 +26,8 @@ struct GrantWiseApp: App {
 class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
         
-        // Configure Firebase
-        FirebaseService.shared.configure()
+        // Firebase will be configured when AppState initializes
+        print("🚀 AppDelegate launched - Firebase will initialize via AppState")
         
         // Configure RevenueCat
         PurchaseManager.shared.configure()

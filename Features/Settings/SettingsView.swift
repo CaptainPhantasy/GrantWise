@@ -157,6 +157,7 @@ struct ProfileView: View {
 }
 
 struct SettingsView: View {
+    @StateObject private var apiConfig = APIConfiguration.shared
     @AppStorage("enableAutoSave") private var enableAutoSave = true
     @AppStorage("enableOfflineMode") private var enableOfflineMode = true
     @AppStorage("enableAnalytics") private var enableAnalytics = true
@@ -170,11 +171,32 @@ struct SettingsView: View {
                 Toggle("Analytics", isOn: $enableAnalytics)
             }
             
+            Section {
+                NavigationLink(destination: APIConfigurationView()) {
+                    Label("API Configuration", systemImage: "key.fill")
+                }
+            } header: {
+                Text("Configuration")
+            } footer: {
+                Text("Configure API keys for AI features and subscriptions")
+            }
+            
             Section("AI Settings") {
                 Picker("AI Model", selection: $aiModel) {
                     Text("GPT-4o Mini").tag("gpt-4o-mini")
                     Text("GPT-4o").tag("gpt-4o")
                     Text("GPT-4 Turbo").tag("gpt-4-turbo")
+                }
+                .disabled(!apiConfig.hasValidOpenAIKey)
+                
+                if !apiConfig.hasValidOpenAIKey {
+                    HStack {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundColor(.orange)
+                        Text("Configure OpenAI API key to enable AI features")
+                            .font(.caption)
+                            .foregroundColor(.orange)
+                    }
                 }
             }
             
@@ -200,6 +222,302 @@ struct SettingsView: View {
         }
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            apiConfig.refreshConfiguration()
+        }
+    }
+}
+
+struct APIConfigurationView: View {
+    @StateObject private var apiConfig = APIConfiguration.shared
+    @StateObject private var openAIService = OpenAIService.shared
+    @StateObject private var purchaseManager = PurchaseManager.shared
+    @State private var showingAPIKeyHelp = false
+    
+    var body: some View {
+        List {
+            Section {
+                APIStatusRow(
+                    title: "OpenAI API",
+                    description: "Powers AI grant writing assistance",
+                    status: apiConfig.openAIKeyStatus,
+                    isEnabled: apiConfig.hasValidOpenAIKey
+                )
+                
+                APIStatusRow(
+                    title: "RevenueCat",
+                    description: "Manages subscription features",
+                    status: apiConfig.revenueCatKeyStatus,
+                    isEnabled: apiConfig.hasValidRevenueCatKey
+                )
+                
+                APIStatusRow(
+                    title: "Firebase",
+                    description: "Provides authentication and data sync",
+                    status: apiConfig.firebaseKeyStatus,
+                    isEnabled: apiConfig.hasValidFirebaseKey
+                )
+                
+            } header: {
+                Text("API Services")
+            } footer: {
+                Text("These services power GrantWise's core features. Green status indicates the service is properly configured.")
+            }
+            
+            Section("Service Details") {
+                ServiceDetailRow(
+                    title: "AI Generation",
+                    isAvailable: openAIService.isAvailable,
+                    reason: openAIService.checkServiceAvailability().reason
+                )
+                
+                AsyncServiceDetailRow(
+                    title: "Subscription Management",
+                    checkAvailability: { await purchaseManager.checkServiceAvailability() }
+                )
+                
+                ServiceDetailRow(
+                    title: "Offline Mode",
+                    isAvailable: true,
+                    reason: nil
+                )
+            }
+            
+            if apiConfig.isOfflineMode {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Image(systemName: "wifi.slash")
+                                .foregroundColor(.orange)
+                            Text("Offline Mode Active")
+                                .fontWeight(.medium)
+                        }
+                        
+                        Text("Some features are limited when API services are unavailable. Configure your API keys to access all features.")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    .padding(.vertical, 4)
+                } header: {
+                    Text("Status")
+                }
+            }
+            
+            Section {
+                Button("Refresh Configuration") {
+                    refreshAllServices()
+                }
+                
+                Button("Get API Keys") {
+                    showingAPIKeyHelp = true
+                }
+            } header: {
+                Text("Actions")
+            }
+        }
+        .navigationTitle("API Configuration")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showingAPIKeyHelp) {
+            APIKeyHelpView()
+        }
+        .onAppear {
+            refreshAllServices()
+        }
+    }
+    
+    private func refreshAllServices() {
+        apiConfig.refreshConfiguration()
+        openAIService.refreshAPIConfiguration()
+    }
+}
+
+struct APIStatusRow: View {
+    let title: String
+    let description: String
+    let status: APIKeyStatus
+    let isEnabled: Bool
+    
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .fontWeight(.medium)
+                
+                Text(description)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            
+            Spacer()
+            
+            HStack(spacing: 8) {
+                Image(systemName: status.icon)
+                    .foregroundColor(status.color)
+                
+                Text(status.rawValue)
+                    .font(.caption)
+                    .fontWeight(.medium)
+                    .foregroundColor(status.color)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+struct ServiceDetailRow: View {
+    let title: String
+    let isAvailable: Bool
+    let reason: String?
+    
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .fontWeight(.medium)
+                
+                if let reason = reason {
+                    Text(reason)
+                        .font(.caption)
+                        .foregroundColor(.orange)
+                }
+            }
+            
+            Spacer()
+            
+            Image(systemName: isAvailable ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .foregroundColor(isAvailable ? .green : .red)
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+struct APIKeyHelpView: View {
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 24) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Getting API Keys")
+                            .font(.title2)
+                            .fontWeight(.bold)
+                        
+                        Text("GrantWise uses external services to provide AI-powered features. You'll need to obtain API keys from these services:")
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    ServiceHelpCard(
+                        title: "OpenAI API Key",
+                        description: "Required for AI-powered grant writing assistance",
+                        steps: [
+                            "Visit platform.openai.com",
+                            "Create an account or sign in",
+                            "Navigate to API Keys section",
+                            "Click 'Create new secret key'",
+                            "Copy the key (starts with 'sk-')",
+                            "Add to your .env file as OPENAI_API_KEY"
+                        ],
+                        url: "https://platform.openai.com/account/api-keys"
+                    )
+                    
+                    ServiceHelpCard(
+                        title: "RevenueCat API Key",
+                        description: "Manages subscription and payment features",
+                        steps: [
+                            "Visit app.revenuecat.com",
+                            "Create a project",
+                            "Configure your iOS app",
+                            "Get the public SDK key",
+                            "Add to your .env file as REVENUECAT_API_KEY"
+                        ],
+                        url: "https://app.revenuecat.com"
+                    )
+                    
+                    ServiceHelpCard(
+                        title: "Firebase Configuration",
+                        description: "Provides authentication and data synchronization",
+                        steps: [
+                            "Visit console.firebase.google.com",
+                            "Create or select a project",
+                            "Add an iOS app",
+                            "Download GoogleService-Info.plist",
+                            "Add the plist file to your project"
+                        ],
+                        url: "https://console.firebase.google.com"
+                    )
+                    
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Security Note")
+                            .font(.headline)
+                            .foregroundColor(.orange)
+                        
+                        Text("Never share your API keys publicly. Store them securely and regenerate them if compromised.")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .padding()
+                            .background(Color.orange.opacity(0.1))
+                            .cornerRadius(8)
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("API Setup Guide")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Done") {
+                        dismiss()
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct ServiceHelpCard: View {
+    let title: String
+    let description: String
+    let steps: [String]
+    let url: String
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title)
+                        .font(.headline)
+                    
+                    Text(description)
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+                
+                Spacer()
+                
+                Link(destination: URL(string: url)!) {
+                    Image(systemName: "arrow.up.right.square")
+                        .foregroundColor(.accentColor)
+                }
+            }
+            
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(steps.indices, id: \.self) { index in
+                    HStack(alignment: .top, spacing: 8) {
+                        Text("\(index + 1).")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                            .frame(width: 20, alignment: .leading)
+                        
+                        Text(steps[index])
+                            .font(.caption)
+                    }
+                }
+            }
+        }
+        .padding()
+        .background(Color(.systemGray6))
+        .cornerRadius(12)
     }
 }
 
@@ -710,3 +1028,81 @@ extension User {
 
 // Import for StoreKit
 import StoreKit
+
+struct AsyncServiceDetailRow: View {
+    let title: String
+    let checkAvailability: () async -> (available: Bool, reason: String?)
+    
+    @State private var isAvailable = false
+    @State private var reason: String?
+    @State private var isLoading = true
+    
+    var body: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .fontWeight(.medium)
+                
+                if let reason = reason {
+                    Text(reason)
+                        .font(.caption)
+                        .foregroundColor(.orange)
+                }
+            }
+            
+            Spacer()
+            
+            if isLoading {
+                ProgressView()
+                    .scaleEffect(0.8)
+            } else {
+                Image(systemName: isAvailable ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .foregroundColor(isAvailable ? .green : .red)
+            }
+        }
+        .padding(.vertical, 2)
+        .task {
+            let result = await checkAvailability()
+            isAvailable = result.available
+            reason = result.reason
+            isLoading = false
+        }
+    }
+}
+
+struct StatCard: View {
+    let title: String
+    let value: String
+    let icon: String
+    let color: Color
+    
+    var body: some View {
+        VStack(spacing: 8) {
+            HStack {
+                Image(systemName: icon)
+                    .font(.title3)
+                    .foregroundColor(color)
+                Spacer()
+            }
+            
+            VStack(alignment: .leading, spacing: 2) {
+                Text(value)
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .foregroundColor(.primary)
+                
+                Text(title)
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding()
+        .background(Color(.systemBackground))
+        .cornerRadius(12)
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(color.opacity(0.2), lineWidth: 1)
+        )
+    }
+}

@@ -110,8 +110,8 @@ struct CommonSectionHeaderView: View {
     }
 }
 
-// MARK: - Stat Card
-struct StatCard: View {
+// MARK: - Common Stat Card
+struct CommonStatCard: View {
     let title: String
     let value: String
     let icon: String

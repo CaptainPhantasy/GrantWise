@@ -19,43 +19,71 @@ class PurchaseManager: NSObject, ObservableObject {
     }
     
     private func configureRevenueCat() {
-        #if DEBUG
-        Purchases.logLevel = .debug
-        #endif
-        
-        Purchases.configure(withAPIKey: Configuration.revenueCatAPIKey)
-        
-        Task {
+        Task { @MainActor in
+            // Check if RevenueCat API key is available
+            guard let config = APIConfiguration.shared.getRevenueCatConfiguration() else {
+                print("⚠️ RevenueCat not configured - API key status: \(APIConfiguration.shared.validateRevenueCatKey())")
+                configureOfflineMode()
+                return
+            }
+            
+            #if DEBUG
+            Purchases.logLevel = .debug
+            #endif
+            
+            Purchases.configure(withAPIKey: config.apiKey)
+            print("✅ RevenueCat configured successfully")
+            
             await fetchOfferings()
             await refreshCustomerInfo()
+            
+            Purchases.shared.delegate = self
         }
-        
-        Purchases.shared.delegate = self
     }
     
     func fetchOfferings() async {
         do {
             let offerings = try await Purchases.shared.offerings()
-            self.currentOffering = offerings.current
+            await MainActor.run {
+                self.currentOffering = offerings.current
+            }
+            print("✅ RevenueCat offerings loaded successfully")
         } catch {
-            print("Error fetching offerings: \(error)")
+            print("❌ Error fetching RevenueCat offerings: \(error.localizedDescription)")
+            await MainActor.run {
+                ErrorHandler.shared.handle(GrantWiseError.networkError(0))
+            }
         }
     }
     
     func refreshCustomerInfo() async {
         do {
             let info = try await Purchases.shared.customerInfo()
-            self.customerInfo = info
-            updateSubscriptionStatus(from: info)
+            await MainActor.run {
+                self.customerInfo = info
+                updateSubscriptionStatus(from: info)
+            }
+            print("✅ RevenueCat customer info refreshed")
         } catch {
-            print("Error fetching customer info: \(error)")
+            print("❌ Error fetching RevenueCat customer info: \(error.localizedDescription)")
+            await MainActor.run {
+                ErrorHandler.shared.handle(GrantWiseError.networkError(0))
+            }
         }
     }
     
     func purchase(package: Package) async throws -> PurchaseResult {
+        // Check if RevenueCat is properly configured
+        let isValid = await APIConfiguration.shared.validateRevenueCatKey() == .valid
+        guard isValid else {
+            throw PurchaseError.configurationError
+        }
+        
         do {
             let result = try await Purchases.shared.purchase(package: package)
-            updateSubscriptionStatus(from: result.customerInfo)
+            await MainActor.run {
+                updateSubscriptionStatus(from: result.customerInfo)
+            }
             
             if result.userCancelled {
                 return .cancelled
@@ -63,13 +91,27 @@ class PurchaseManager: NSObject, ObservableObject {
                 return .success(transaction: result.transaction)
             }
         } catch {
-            throw PurchaseError.purchaseFailed(error)
+            let purchaseError = mapRevenueCatError(error)
+            throw purchaseError
         }
     }
     
     func restorePurchases() async throws {
-        let info = try await Purchases.shared.restorePurchases()
-        updateSubscriptionStatus(from: info)
+        let isValid = await APIConfiguration.shared.validateRevenueCatKey() == .valid
+        guard isValid else {
+            throw PurchaseError.configurationError
+        }
+        
+        do {
+            let info = try await Purchases.shared.restorePurchases()
+            await MainActor.run {
+                updateSubscriptionStatus(from: info)
+            }
+            print("✅ Purchases restored successfully")
+        } catch {
+            let purchaseError = mapRevenueCatError(error)
+            throw purchaseError
+        }
     }
     
     private func updateSubscriptionStatus(from customerInfo: CustomerInfo) {
@@ -118,6 +160,52 @@ class PurchaseManager: NSObject, ObservableObject {
             return currentTier != .free
         }
     }
+    
+    private func configureOfflineMode() {
+        print("📱 RevenueCat running in offline mode - subscription features limited")
+        // Set basic free tier access
+        isSubscribed = false
+        currentTier = .free
+        currentOffering = nil
+        customerInfo = nil
+    }
+    
+    private func mapRevenueCatError(_ error: Error) -> PurchaseError {
+        if let revenueCatError = error as? RevenueCat.ErrorCode {
+            switch revenueCatError {
+            case .purchaseCancelledError:
+                return .purchaseCancelled
+            case .storeProblemError:
+                return .storeProblem
+            case .purchaseNotAllowedError:
+                return .purchaseNotAllowed
+            case .purchaseInvalidError:
+                return .purchaseInvalid
+            case .productNotAvailableForPurchaseError:
+                return .productNotFound
+            case .networkError:
+                return .networkError
+            default:
+                return .purchaseFailed(error)
+            }
+        }
+        return .purchaseFailed(error)
+    }
+    
+    // Public method to check service availability
+    func checkServiceAvailability() async -> (available: Bool, reason: String?) {
+        let keyStatus = await APIConfiguration.shared.validateRevenueCatKey()
+        switch keyStatus {
+        case .valid:
+            return (true, nil)
+        case .missing:
+            return (false, "RevenueCat API key is not configured")
+        case .invalid:
+            return (false, "RevenueCat API key is invalid")
+        case .partial:
+            return (false, "RevenueCat configuration is incomplete")
+        }
+    }
 }
 
 extension PurchaseManager: PurchasesDelegate {
@@ -133,6 +221,12 @@ enum PurchaseResult {
 
 enum PurchaseError: LocalizedError {
     case purchaseFailed(Error)
+    case purchaseCancelled
+    case storeProblem
+    case purchaseNotAllowed
+    case purchaseInvalid
+    case networkError
+    case configurationError
     case noOfferingsAvailable
     case productNotFound
     
@@ -140,10 +234,45 @@ enum PurchaseError: LocalizedError {
         switch self {
         case .purchaseFailed(let error):
             return "Purchase failed: \(error.localizedDescription)"
+        case .purchaseCancelled:
+            return "Purchase was cancelled"
+        case .storeProblem:
+            return "App Store is experiencing issues"
+        case .purchaseNotAllowed:
+            return "Purchases are not allowed on this device"
+        case .purchaseInvalid:
+            return "This purchase is not valid"
+        case .networkError:
+            return "Network error occurred during purchase"
+        case .configurationError:
+            return "Subscription service is not properly configured"
         case .noOfferingsAvailable:
             return "No subscription plans available"
         case .productNotFound:
             return "Subscription plan not found"
+        }
+    }
+    
+    var recoverySuggestion: String? {
+        switch self {
+        case .purchaseFailed:
+            return "Please try again or contact support"
+        case .purchaseCancelled:
+            return "You can try the purchase again anytime"
+        case .storeProblem:
+            return "Please try again later"
+        case .purchaseNotAllowed:
+            return "Check your device restrictions in Settings"
+        case .purchaseInvalid:
+            return "Please contact support"
+        case .networkError:
+            return "Check your internet connection"
+        case .configurationError:
+            return "Please restart the app and try again"
+        case .noOfferingsAvailable:
+            return "Please check your internet connection"
+        case .productNotFound:
+            return "Please refresh and try again"
         }
     }
 }
@@ -160,16 +289,6 @@ enum PremiumFeature {
 }
 
 struct Configuration {
-    static let revenueCatAPIKey: String = {
-        #if DEBUG
-        // Using the same key for debug and production for now
-        return "sk_jRVtApVaKIwOcawQdxyAdOImdYkfs"
-        #else
-        // Production API key
-        return "sk_jRVtApVaKIwOcawQdxyAdOImdYkfs"
-        #endif
-    }()
-    
     // Product identifiers matching RevenueCat dashboard configuration
     struct Products {
         static let monthlySubscription = "grantwise_monthly"  // $19.99/month
