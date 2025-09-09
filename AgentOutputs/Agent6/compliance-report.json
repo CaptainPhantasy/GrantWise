@@ -1,0 +1,501 @@
+{
+  "summary": {
+    "total_rules": 47,
+    "compliant": 12,
+    "warnings": 0,
+    "non_compliant": 3,
+    "not_checked": 32
+  },
+  "categories": {
+    "Formatting": {
+      "compliant": 4,
+      "warnings": 0,
+      "non_compliant": 0,
+      "not_checked": 11,
+      "rules": [
+        {
+          "id": "F001",
+          "name": "Font Type",
+          "status": "green",
+          "message": "Font 'Times New Roman' is compliant",
+          "severity": "critical",
+          "auto_fixable": true
+        },
+        {
+          "id": "F002",
+          "name": "Font Size",
+          "status": "green",
+          "message": "Font size 12pt is compliant",
+          "severity": "critical",
+          "auto_fixable": true
+        },
+        {
+          "id": "F003",
+          "name": "Margins",
+          "status": "green",
+          "message": "Margins are compliant",
+          "severity": "critical",
+          "auto_fixable": true
+        },
+        {
+          "id": "F004",
+          "name": "Line Spacing",
+          "status": "green",
+          "message": "Line spacing 2.0 is compliant",
+          "severity": "critical",
+          "auto_fixable": true
+        },
+        {
+          "id": "F005",
+          "name": "Page Numbers",
+          "status": "gray",
+          "message": "Check type 'page_numbers' pending implementation",
+          "severity": "high",
+          "auto_fixable": true
+        },
+        {
+          "id": "F006",
+          "name": "Headers",
+          "status": "gray",
+          "message": "Check type 'headers' pending implementation",
+          "severity": "medium",
+          "auto_fixable": true
+        },
+        {
+          "id": "F007",
+          "name": "Section Headings",
+          "status": "gray",
+          "message": "Check type 'section_headings' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "F008",
+          "name": "Paragraph Indentation",
+          "status": "gray",
+          "message": "Check type 'indentation' pending implementation",
+          "severity": "low",
+          "auto_fixable": true
+        },
+        {
+          "id": "F009",
+          "name": "Bullet Points",
+          "status": "gray",
+          "message": "Check type 'bullets' pending implementation",
+          "severity": "low",
+          "auto_fixable": true
+        },
+        {
+          "id": "F010",
+          "name": "Table Formatting",
+          "status": "gray",
+          "message": "Check type 'tables' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "F011",
+          "name": "Figure Captions",
+          "status": "gray",
+          "message": "Check type 'figure_captions' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "F012",
+          "name": "Citation Style",
+          "status": "gray",
+          "message": "Check type 'citations' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "F013",
+          "name": "Acronym Definition",
+          "status": "gray",
+          "message": "Check type 'acronyms' pending implementation",
+          "severity": "low",
+          "auto_fixable": false
+        },
+        {
+          "id": "F014",
+          "name": "Date Format",
+          "status": "gray",
+          "message": "Check type 'date_format' pending implementation",
+          "severity": "low",
+          "auto_fixable": true
+        },
+        {
+          "id": "F015",
+          "name": "Currency Format",
+          "status": "gray",
+          "message": "Check type 'currency' pending implementation",
+          "severity": "medium",
+          "auto_fixable": true
+        }
+      ]
+    },
+    "Limits": {
+      "compliant": 3,
+      "warnings": 0,
+      "non_compliant": 0,
+      "not_checked": 7,
+      "rules": [
+        {
+          "id": "L001",
+          "name": "Total Page Limit",
+          "status": "green",
+          "message": "24 pages within limit of 25",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "L002",
+          "name": "Executive Summary Length",
+          "status": "green",
+          "message": "Executive Summary: 450 words within limit",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "L003",
+          "name": "Abstract Length",
+          "status": "green",
+          "message": "Abstract: 240 words within limit",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "L004",
+          "name": "Budget Narrative Pages",
+          "status": "gray",
+          "message": "Check type 'section_pages' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "L005",
+          "name": "Bio/Resume Length",
+          "status": "gray",
+          "message": "Check type 'bio_length' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "L006",
+          "name": "Letter of Support Count",
+          "status": "gray",
+          "message": "Check type 'attachment_count' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "L007",
+          "name": "Appendix Pages",
+          "status": "gray",
+          "message": "Check type 'appendix_length' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "L008",
+          "name": "Title Character Limit",
+          "status": "gray",
+          "message": "Check type 'title_length' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "L009",
+          "name": "Section Minimums",
+          "status": "gray",
+          "message": "Check type 'section_minimum' pending implementation",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "L010",
+          "name": "Total Word Count",
+          "status": "gray",
+          "message": "Check type 'total_words' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        }
+      ]
+    },
+    "Attachments": {
+      "compliant": 3,
+      "warnings": 0,
+      "non_compliant": 3,
+      "not_checked": 4,
+      "rules": [
+        {
+          "id": "A001",
+          "name": "IRS 501(c)(3) Letter",
+          "status": "green",
+          "message": "Attachment '501c3_letter' present",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "A002",
+          "name": "Audited Financials",
+          "status": "green",
+          "message": "Attachment 'audited_financials' present",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "A003",
+          "name": "Board List",
+          "status": "green",
+          "message": "Attachment 'board_list' present",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "A004",
+          "name": "Organizational Chart",
+          "status": "red",
+          "message": "Missing required attachment: org_chart",
+          "severity": "medium",
+          "auto_fixable": false
+        },
+        {
+          "id": "A005",
+          "name": "Project Timeline",
+          "status": "red",
+          "message": "Missing required attachment: timeline",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "A006",
+          "name": "Evaluation Plan",
+          "status": "red",
+          "message": "Missing required attachment: evaluation_plan",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "A007",
+          "name": "Letters of Support",
+          "status": "gray",
+          "message": "Check type 'support_letters' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "A008",
+          "name": "Budget Forms",
+          "status": "gray",
+          "message": "Check type 'budget_forms' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "A009",
+          "name": "Resumes/CVs",
+          "status": "gray",
+          "message": "Check type 'resumes' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "A010",
+          "name": "Signed Certifications",
+          "status": "gray",
+          "message": "Check type 'certifications' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        }
+      ]
+    },
+    "Eligibility": {
+      "compliant": 0,
+      "warnings": 0,
+      "non_compliant": 0,
+      "not_checked": 7,
+      "rules": [
+        {
+          "id": "E001",
+          "name": "Organization Type",
+          "status": "gray",
+          "message": "Check type 'org_type' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "E002",
+          "name": "Geographic Location",
+          "status": "gray",
+          "message": "Check type 'geography' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "E003",
+          "name": "Past Performance",
+          "status": "gray",
+          "message": "Check type 'performance' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "E004",
+          "name": "Match Requirement",
+          "status": "gray",
+          "message": "Check type 'matching' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "E005",
+          "name": "Target Population",
+          "status": "gray",
+          "message": "Check type 'population' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "E006",
+          "name": "Partnership Requirements",
+          "status": "gray",
+          "message": "Check type 'partnerships' pending implementation",
+          "severity": "high",
+          "auto_fixable": false
+        },
+        {
+          "id": "E007",
+          "name": "Budget Size",
+          "status": "gray",
+          "message": "Check type 'budget_range' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        }
+      ]
+    },
+    "Submission": {
+      "compliant": 2,
+      "warnings": 0,
+      "non_compliant": 0,
+      "not_checked": 3,
+      "rules": [
+        {
+          "id": "S001",
+          "name": "Deadline Compliance",
+          "status": "green",
+          "message": "Submission planned with 24hr buffer",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "S002",
+          "name": "File Format",
+          "status": "green",
+          "message": "File format PDF is compliant",
+          "severity": "critical",
+          "auto_fixable": true
+        },
+        {
+          "id": "S003",
+          "name": "File Naming",
+          "status": "gray",
+          "message": "Check type 'file_naming' pending implementation",
+          "severity": "medium",
+          "auto_fixable": true
+        },
+        {
+          "id": "S004",
+          "name": "Online Portal Registration",
+          "status": "gray",
+          "message": "Check type 'portal_registration' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        },
+        {
+          "id": "S005",
+          "name": "Signature Requirements",
+          "status": "gray",
+          "message": "Check type 'signatures' pending implementation",
+          "severity": "critical",
+          "auto_fixable": false
+        }
+      ]
+    }
+  },
+  "critical_issues": [],
+  "warnings": [],
+  "auto_fixable": [],
+  "visual_indicators": {
+    "green_checkmarks": [
+      {
+        "rule": "Font Type",
+        "message": "Font 'Times New Roman' is compliant"
+      },
+      {
+        "rule": "Font Size",
+        "message": "Font size 12pt is compliant"
+      },
+      {
+        "rule": "Margins",
+        "message": "Margins are compliant"
+      },
+      {
+        "rule": "Line Spacing",
+        "message": "Line spacing 2.0 is compliant"
+      },
+      {
+        "rule": "Total Page Limit",
+        "message": "24 pages within limit of 25"
+      },
+      {
+        "rule": "Executive Summary Length",
+        "message": "Executive Summary: 450 words within limit"
+      },
+      {
+        "rule": "Abstract Length",
+        "message": "Abstract: 240 words within limit"
+      },
+      {
+        "rule": "IRS 501(c)(3) Letter",
+        "message": "Attachment '501c3_letter' present"
+      },
+      {
+        "rule": "Audited Financials",
+        "message": "Attachment 'audited_financials' present"
+      },
+      {
+        "rule": "Board List",
+        "message": "Attachment 'board_list' present"
+      },
+      {
+        "rule": "Deadline Compliance",
+        "message": "Submission planned with 24hr buffer"
+      },
+      {
+        "rule": "File Format",
+        "message": "File format PDF is compliant"
+      }
+    ],
+    "yellow_warnings": [],
+    "red_flags": [
+      {
+        "rule": "Organizational Chart",
+        "message": "Missing required attachment: org_chart",
+        "fix_instructions": "Attach current organizational chart"
+      },
+      {
+        "rule": "Project Timeline",
+        "message": "Missing required attachment: timeline",
+        "fix_instructions": "Include detailed project timeline"
+      },
+      {
+        "rule": "Evaluation Plan",
+        "message": "Missing required attachment: evaluation_plan",
+        "fix_instructions": "Attach comprehensive evaluation plan"
+      }
+    ]
+  },
+  "compliance_score": 25.5
+}

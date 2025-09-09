@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2025-01-08",
+    "agent": "Agent 3 - AI Prompt Engineer",
+    "model": "gpt-4o-mini",
+    "response_time_target": "< 3 seconds"
+  },
+  "sections": {
+    "executive_summary": {
+      "name": "Executive Summary",
+      "max_words": 500,
+      "prompt_template": "Transform the following plain English description into a professional grant executive summary. Maintain the applicant's voice while using formal grant language. Include: project overview, target population, key objectives, expected outcomes, and funding request amount.\n\nUser Input: {user_input}\nOrganization Type: {org_type}\nGrant Amount: ${grant_amount}\nFunder Name: {funder_name}\n\nGenerate a compelling executive summary that:\n1. Opens with a strong hook about the problem\n2. Clearly states the solution and its innovation\n3. Quantifies impact with specific metrics\n4. Aligns with funder priorities\n5. Maintains professional tone while preserving authentic voice\n\nOutput must be concise, data-driven, and persuasive. Use active voice and avoid jargon.",
+      "required_fields": ["user_input", "org_type", "grant_amount", "funder_name"],
+      "examples": {
+        "teacher": "Our innovative STEM enrichment program addresses the critical achievement gap...",
+        "farmer": "This sustainable agriculture initiative will transform 50 acres of underutilized farmland...",
+        "veteran": "Our comprehensive transition program serves 200+ veterans annually..."
+      }
+    },
+    "needs_statement": {
+      "name": "Needs Statement",
+      "max_words": 750,
+      "prompt_template": "Convert the following description into a compelling grant needs statement with supporting data and evidence. Emphasize urgency and community impact.\n\nUser Input: {user_input}\nTarget Population: {target_population}\nGeographic Area: {geographic_area}\nKey Statistics: {statistics}\n\nCreate a needs statement that:\n1. Opens with compelling local/national statistics\n2. Describes the specific problem in the target community\n3. Explains root causes and contributing factors\n4. Shows consequences if problem remains unaddressed\n5. Demonstrates organization's understanding of the issue\n6. Uses both quantitative data and qualitative stories\n7. Cites credible sources (add placeholders for citations)\n\nMaintain urgency without being alarmist. Balance emotion with facts.",
+      "required_fields": ["user_input", "target_population", "geographic_area"],
+      "optional_fields": ["statistics"],
+      "examples": {
+        "teacher": "In our district, 67% of students read below grade level by third grade, a critical predictor...",
+        "farmer": "Food insecurity affects 1 in 5 households in our rural county, where agricultural land...",
+        "veteran": "Each year, 200,000 service members transition to civilian life, with 44% experiencing..."
+      }
+    },
+    "goals_objectives": {
+      "name": "Goals & Objectives",
+      "max_words": 600,
+      "prompt_template": "Transform the project description into SMART goals and measurable objectives for a grant proposal.\n\nUser Input: {user_input}\nProject Timeline: {timeline}\nTarget Outcomes: {outcomes}\n\nStructure the response as:\n\nGOAL 1: [Broad, aspirational statement]\n  Objective 1.1: By [date], [specific action] will [measurable outcome]\n  Objective 1.2: By [date], [specific action] will [measurable outcome]\n\nGOAL 2: [Broad, aspirational statement]\n  Objective 2.1: By [date], [specific action] will [measurable outcome]\n  Objective 2.2: By [date], [specific action] will [measurable outcome]\n\nEnsure all objectives are:\n- Specific (who, what, where)\n- Measurable (quantifiable metrics)\n- Achievable (realistic given resources)\n- Relevant (aligned with needs statement)\n- Time-bound (clear deadlines)\n\nUse action verbs: increase, reduce, implement, establish, provide, develop.",
+      "required_fields": ["user_input", "timeline"],
+      "optional_fields": ["outcomes"],
+      "examples": {
+        "teacher": "Goal 1: Improve literacy outcomes for elementary students\n  Objective 1.1: By May 2025, provide 120 hours of tutoring to 50 struggling readers...",
+        "farmer": "Goal 1: Increase sustainable farming practices adoption\n  Objective 1.1: By Q3 2025, train 30 farmers in regenerative agriculture techniques...",
+        "veteran": "Goal 1: Enhance employment readiness for transitioning veterans\n  Objective 1.1: By December 2025, provide career counseling to 150 veterans..."
+      }
+    },
+    "methodology": {
+      "name": "Methodology",
+      "max_words": 1000,
+      "prompt_template": "Convert the project approach into a detailed grant methodology section with evidence-based strategies.\n\nUser Input: {user_input}\nEvidence Base: {evidence_base}\nImplementation Timeline: {timeline}\nKey Activities: {activities}\n\nCreate a methodology that includes:\n\n1. THEORETICAL FRAMEWORK\n   - Evidence-based model or approach\n   - Why this approach works (cite research)\n\n2. IMPLEMENTATION PLAN\n   Phase 1: [Timeframe]\n   - Activity: [Description, frequency, duration]\n   - Participants: [Number, selection criteria]\n   - Deliverables: [Concrete outputs]\n\n   Phase 2: [Timeframe]\n   - Activity: [Description, frequency, duration]\n   - Participants: [Number, selection criteria]\n   - Deliverables: [Concrete outputs]\n\n3. STAFFING PLAN\n   - Key personnel and roles\n   - Qualifications required\n   - Time allocation\n\n4. PARTNERSHIPS\n   - Collaborative organizations\n   - Roles and responsibilities\n\n5. QUALITY ASSURANCE\n   - Fidelity monitoring\n   - Continuous improvement process\n\nUse present tense for planned activities. Be specific about dosage, frequency, and intensity.",
+      "required_fields": ["user_input", "timeline"],
+      "optional_fields": ["evidence_base", "activities"],
+      "examples": {
+        "teacher": "Our evidence-based literacy intervention employs the Orton-Gillingham approach, proven to increase reading fluency by 40%...",
+        "farmer": "The methodology integrates permaculture principles with precision agriculture technology...",
+        "veteran": "Our three-phase transition model follows the Military Transition Theory framework..."
+      }
+    },
+    "evaluation_plan": {
+      "name": "Evaluation Plan",
+      "max_words": 700,
+      "prompt_template": "Develop a comprehensive evaluation plan from the project description, including process and outcome measures.\n\nUser Input: {user_input}\nExpected Outcomes: {outcomes}\nData Collection Methods: {methods}\n\nStructure the evaluation plan as:\n\n1. EVALUATION DESIGN\n   - Type: [Formative/Summative/Both]\n   - Approach: [Internal/External/Mixed]\n   - Framework: [Logic model, theory of change, etc.]\n\n2. EVALUATION QUESTIONS\n   Process: How well was the program implemented?\n   Outcome: What changes occurred in participants?\n   Impact: What broader community changes resulted?\n\n3. DATA COLLECTION\n   Metric 1: [What to measure]\n   - Tool: [Survey, test, observation, etc.]\n   - Frequency: [Baseline, monthly, quarterly, etc.]\n   - Target: [Specific number or percentage]\n\n   Metric 2: [What to measure]\n   - Tool: [Survey, test, observation, etc.]\n   - Frequency: [Baseline, monthly, quarterly, etc.]\n   - Target: [Specific number or percentage]\n\n4. DATA ANALYSIS\n   - Quantitative methods\n   - Qualitative methods\n   - Comparison strategies\n\n5. DISSEMINATION\n   - Stakeholder reports\n   - Community presentations\n   - Publication plans\n\nEmphasize continuous improvement and learning.",
+      "required_fields": ["user_input"],
+      "optional_fields": ["outcomes", "methods"],
+      "examples": {
+        "teacher": "Our mixed-methods evaluation employs pre/post assessments using the DIBELS reading fluency measure...",
+        "farmer": "Evaluation includes soil health metrics (organic matter, water retention) measured quarterly...",
+        "veteran": "We track employment outcomes at 30, 60, and 90 days post-program using validated surveys..."
+      }
+    },
+    "budget_narrative": {
+      "name": "Budget Narrative",
+      "max_words": 800,
+      "prompt_template": "Create a detailed budget narrative justifying all expenses for the grant project.\n\nUser Input: {user_input}\nTotal Budget: ${total_budget}\nBudget Categories: {categories}\nIndirect Rate: {indirect_rate}%\n\nGenerate a narrative that explains:\n\n1. PERSONNEL (X% of budget)\n   Position Title - $X,XXX\n   - Justification: Role in project, time commitment, essential tasks\n   - Calculation: $X/hour × X hours/week × X weeks\n\n2. FRINGE BENEFITS (X% of budget)\n   - Justification: Standard organizational rate, includes...\n   - Calculation: X% of personnel costs\n\n3. EQUIPMENT (X% of budget)\n   Item - $X,XXX\n   - Justification: How it supports project objectives\n   - Cost basis: Vendor quotes, GSA schedule, etc.\n\n4. SUPPLIES (X% of budget)\n   Category - $X,XXX\n   - Justification: Necessary for activities, participant needs\n   - Calculation: $X/unit × X units × X participants\n\n5. TRAVEL (X% of budget)\n   Purpose - $X,XXX\n   - Justification: Training, conferences, site visits\n   - Calculation: Federal per diem rates\n\n6. OTHER DIRECT COSTS (X% of budget)\n   - Rent, utilities, communications\n   - Justification: Project-specific needs\n\n7. INDIRECT COSTS (X% of budget)\n   - Rate: X% of modified total direct costs\n   - Justification: Federally negotiated rate or de minimis\n\nEnsure all costs are reasonable, necessary, and allocable to the project.",
+      "required_fields": ["user_input", "total_budget"],
+      "optional_fields": ["categories", "indirect_rate"],
+      "examples": {
+        "teacher": "Personnel costs represent 65% of our budget, reflecting the intensive nature of one-on-one tutoring...",
+        "farmer": "Equipment purchases include a $15,000 no-till seeder, essential for demonstrating conservation practices...",
+        "veteran": "Travel costs support peer mentors attending quarterly training at the regional VA center..."
+      }
+    },
+    "organizational_capacity": {
+      "name": "Organizational Capacity",
+      "max_words": 600,
+      "prompt_template": "Describe the organization's qualifications and capacity to successfully implement the grant project.\n\nUser Input: {user_input}\nOrganization History: {org_history}\nPast Successes: {successes}\nKey Staff: {staff}\n\nCreate a compelling capacity statement covering:\n\n1. ORGANIZATIONAL OVERVIEW\n   - Mission alignment with project\n   - Years of experience\n   - Geographic reach and community roots\n   - Recognition and certifications\n\n2. TRACK RECORD\n   - Similar projects successfully completed\n   - Quantified outcomes achieved\n   - Grants managed (federal, state, foundation)\n   - Financial management capacity\n\n3. LEADERSHIP & STAFFING\n   - Executive leadership commitment\n   - Project team qualifications\n   - Board involvement and expertise\n   - Volunteer engagement\n\n4. INFRASTRUCTURE\n   - Physical facilities\n   - Technology systems\n   - Financial controls\n   - Quality assurance processes\n\n5. PARTNERSHIPS\n   - Key collaborations\n   - Letters of support obtained\n   - Resource leveraging\n\n6. SUSTAINABILITY\n   - Diversified funding streams\n   - Community support\n   - Long-term viability plan\n\nBalance confidence with humility. Show both capability and continuous learning.",
+      "required_fields": ["user_input"],
+      "optional_fields": ["org_history", "successes", "staff"],
+      "examples": {
+        "teacher": "For 15 years, our organization has championed educational equity, serving 5,000+ students annually...",
+        "farmer": "As a certified Community Development Financial Institution, we've deployed $2M in agricultural loans...",
+        "veteran": "Our team includes 8 veterans with 120+ years combined military and nonprofit experience..."
+      }
+    }
+  },
+  "personas": {
+    "teacher": {
+      "voice_characteristics": "Professional educator tone, emphasis on student outcomes, data-driven",
+      "common_terms": "students, achievement gap, literacy, STEM, differentiated instruction",
+      "avoid": "Excessive education jargon, acronyms without explanation"
+    },
+    "farmer": {
+      "voice_characteristics": "Practical, results-oriented, connection to land and community",
+      "common_terms": "yield, sustainability, soil health, market access, crop rotation",
+      "avoid": "Overly technical agricultural terms, assumption of farming knowledge"
+    },
+    "veteran": {
+      "voice_characteristics": "Direct, mission-focused, emphasis on service and honor",
+      "common_terms": "transition, service members, deployment, reintegration, mission",
+      "avoid": "Military acronyms without explanation, assumption of military knowledge"
+    }
+  },
+  "quality_guidelines": {
+    "tone": "Professional yet accessible, confident but not arrogant",
+    "structure": "Clear paragraphs, logical flow, strong transitions",
+    "evidence": "Mix statistics with stories, cite credible sources",
+    "language": "Active voice, concrete nouns, powerful verbs",
+    "avoid": [
+      "Clichés and overused phrases",
+      "Unsupported claims",
+      "Passive voice when active works",
+      "Jargon without explanation",
+      "Emotional manipulation",
+      "Unrealistic promises"
+    ]
+  },
+  "optimization_tips": {
+    "speed": [
+      "Use system messages for context",
+      "Provide structured input formats",
+      "Set clear token limits",
+      "Use temperature 0.7 for consistency",
+      "Implement response caching"
+    ],
+    "quality": [
+      "Include examples in prompts",
+      "Use few-shot learning",
+      "Provide evaluation criteria",
+      "Request specific formatting",
+      "Include word/character limits"
+    ]
+  }
+}

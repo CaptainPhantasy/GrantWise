@@ -1,0 +1,793 @@
+{
+  "version": "1.0",
+  "total_rules": 47,
+  "categories": {
+    "Formatting": [
+      "F001",
+      "F002",
+      "F003",
+      "F004",
+      "F005",
+      "F006",
+      "F007",
+      "F008",
+      "F009",
+      "F010",
+      "F011",
+      "F012",
+      "F013",
+      "F014",
+      "F015"
+    ],
+    "Limits": [
+      "L001",
+      "L002",
+      "L003",
+      "L004",
+      "L005",
+      "L006",
+      "L007",
+      "L008",
+      "L009",
+      "L010"
+    ],
+    "Attachments": [
+      "A001",
+      "A002",
+      "A003",
+      "A004",
+      "A005",
+      "A006",
+      "A007",
+      "A008",
+      "A009",
+      "A010"
+    ],
+    "Eligibility": [
+      "E001",
+      "E002",
+      "E003",
+      "E004",
+      "E005",
+      "E006",
+      "E007"
+    ],
+    "Submission": [
+      "S001",
+      "S002",
+      "S003",
+      "S004",
+      "S005"
+    ]
+  },
+  "rules": [
+    {
+      "id": "F001",
+      "category": "Formatting",
+      "name": "Font Type",
+      "description": "Check font is Times New Roman or Arial",
+      "check_type": "font",
+      "parameters": {
+        "allowed_fonts": [
+          "Times New Roman",
+          "Arial",
+          "Calibri"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": true,
+      "fix_instructions": "Change font to Times New Roman 12pt"
+    },
+    {
+      "id": "F002",
+      "category": "Formatting",
+      "name": "Font Size",
+      "description": "Verify font size is 11pt or 12pt",
+      "check_type": "font_size",
+      "parameters": {
+        "min_size": 11,
+        "max_size": 12
+      },
+      "severity": "critical",
+      "auto_fixable": true,
+      "fix_instructions": "Adjust font size to 12pt"
+    },
+    {
+      "id": "F003",
+      "category": "Formatting",
+      "name": "Margins",
+      "description": "Check margins are 1 inch on all sides",
+      "check_type": "margins",
+      "parameters": {
+        "top": 1.0,
+        "bottom": 1.0,
+        "left": 1.0,
+        "right": 1.0,
+        "unit": "inch"
+      },
+      "severity": "critical",
+      "auto_fixable": true,
+      "fix_instructions": "Set all margins to 1 inch"
+    },
+    {
+      "id": "F004",
+      "category": "Formatting",
+      "name": "Line Spacing",
+      "description": "Verify line spacing is single or double spaced",
+      "check_type": "line_spacing",
+      "parameters": {
+        "allowed_spacing": [
+          1.0,
+          1.5,
+          2.0
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": true,
+      "fix_instructions": "Adjust line spacing to double-spaced"
+    },
+    {
+      "id": "F005",
+      "category": "Formatting",
+      "name": "Page Numbers",
+      "description": "Check page numbers are present and sequential",
+      "check_type": "page_numbers",
+      "parameters": {
+        "required": true,
+        "position": [
+          "bottom-right",
+          "bottom-center"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": true,
+      "fix_instructions": "Add sequential page numbers"
+    },
+    {
+      "id": "F006",
+      "category": "Formatting",
+      "name": "Headers",
+      "description": "Verify headers contain required information",
+      "check_type": "headers",
+      "parameters": {
+        "required_fields": [
+          "organization_name",
+          "proposal_title"
+        ]
+      },
+      "severity": "medium",
+      "auto_fixable": true,
+      "fix_instructions": "Add organization name and proposal title to header"
+    },
+    {
+      "id": "F007",
+      "category": "Formatting",
+      "name": "Section Headings",
+      "description": "Check section headings match RFP requirements",
+      "check_type": "section_headings",
+      "parameters": {
+        "required_sections": [
+          "Executive Summary",
+          "Need Statement",
+          "Goals",
+          "Methods",
+          "Evaluation",
+          "Budget"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Ensure all required sections are present with correct headings"
+    },
+    {
+      "id": "F008",
+      "category": "Formatting",
+      "name": "Paragraph Indentation",
+      "description": "Verify paragraph indentation is consistent",
+      "check_type": "indentation",
+      "parameters": {
+        "indent_size": 0.5,
+        "unit": "inch"
+      },
+      "severity": "low",
+      "auto_fixable": true,
+      "fix_instructions": "Set paragraph indentation to 0.5 inches"
+    },
+    {
+      "id": "F009",
+      "category": "Formatting",
+      "name": "Bullet Points",
+      "description": "Check bullet point formatting is consistent",
+      "check_type": "bullets",
+      "parameters": {
+        "allowed_styles": [
+          "\u2022",
+          "\u25cb",
+          "-",
+          "\u25aa"
+        ]
+      },
+      "severity": "low",
+      "auto_fixable": true,
+      "fix_instructions": "Standardize bullet point style"
+    },
+    {
+      "id": "F010",
+      "category": "Formatting",
+      "name": "Table Formatting",
+      "description": "Verify tables are properly formatted",
+      "check_type": "tables",
+      "parameters": {
+        "max_width": "page",
+        "border_required": true
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Format tables to fit within page margins"
+    },
+    {
+      "id": "F011",
+      "category": "Formatting",
+      "name": "Figure Captions",
+      "description": "Check all figures have captions",
+      "check_type": "figure_captions",
+      "parameters": {
+        "required": true,
+        "position": "below"
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Add captions to all figures"
+    },
+    {
+      "id": "F012",
+      "category": "Formatting",
+      "name": "Citation Style",
+      "description": "Verify citations follow required style",
+      "check_type": "citations",
+      "parameters": {
+        "allowed_styles": [
+          "APA",
+          "MLA",
+          "Chicago"
+        ]
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Format citations according to specified style"
+    },
+    {
+      "id": "F013",
+      "category": "Formatting",
+      "name": "Acronym Definition",
+      "description": "Check acronyms are defined on first use",
+      "check_type": "acronyms",
+      "parameters": {
+        "define_first_use": true
+      },
+      "severity": "low",
+      "auto_fixable": false,
+      "fix_instructions": "Define all acronyms on first use"
+    },
+    {
+      "id": "F014",
+      "category": "Formatting",
+      "name": "Date Format",
+      "description": "Verify dates use consistent format",
+      "check_type": "date_format",
+      "parameters": {
+        "allowed_formats": [
+          "MM/DD/YYYY",
+          "Month DD, YYYY"
+        ]
+      },
+      "severity": "low",
+      "auto_fixable": true,
+      "fix_instructions": "Standardize date format throughout document"
+    },
+    {
+      "id": "F015",
+      "category": "Formatting",
+      "name": "Currency Format",
+      "description": "Check currency formatting is consistent",
+      "check_type": "currency",
+      "parameters": {
+        "format": "$X,XXX.XX",
+        "symbol": "$"
+      },
+      "severity": "medium",
+      "auto_fixable": true,
+      "fix_instructions": "Format all currency values consistently"
+    },
+    {
+      "id": "L001",
+      "category": "Limits",
+      "name": "Total Page Limit",
+      "description": "Verify proposal does not exceed page limit",
+      "check_type": "page_count",
+      "parameters": {
+        "max_pages": 25,
+        "exclude": [
+          "cover",
+          "attachments"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Reduce content to meet page limit"
+    },
+    {
+      "id": "L002",
+      "category": "Limits",
+      "name": "Executive Summary Length",
+      "description": "Check executive summary is within limit",
+      "check_type": "section_length",
+      "parameters": {
+        "section": "Executive Summary",
+        "max_words": 500
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Condense executive summary to 500 words"
+    },
+    {
+      "id": "L003",
+      "category": "Limits",
+      "name": "Abstract Length",
+      "description": "Verify abstract meets word count",
+      "check_type": "section_length",
+      "parameters": {
+        "section": "Abstract",
+        "max_words": 250
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Reduce abstract to 250 words"
+    },
+    {
+      "id": "L004",
+      "category": "Limits",
+      "name": "Budget Narrative Pages",
+      "description": "Check budget narrative page limit",
+      "check_type": "section_pages",
+      "parameters": {
+        "section": "Budget Narrative",
+        "max_pages": 3
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Limit budget narrative to 3 pages"
+    },
+    {
+      "id": "L005",
+      "category": "Limits",
+      "name": "Bio/Resume Length",
+      "description": "Verify biographical sketches are within limit",
+      "check_type": "bio_length",
+      "parameters": {
+        "max_pages_per_bio": 2
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Reduce each bio to 2 pages maximum"
+    },
+    {
+      "id": "L006",
+      "category": "Limits",
+      "name": "Letter of Support Count",
+      "description": "Check number of support letters",
+      "check_type": "attachment_count",
+      "parameters": {
+        "type": "support_letter",
+        "max_count": 5
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Include maximum 5 letters of support"
+    },
+    {
+      "id": "L007",
+      "category": "Limits",
+      "name": "Appendix Pages",
+      "description": "Verify appendix page limit",
+      "check_type": "appendix_length",
+      "parameters": {
+        "max_pages": 10
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Reduce appendix to 10 pages"
+    },
+    {
+      "id": "L008",
+      "category": "Limits",
+      "name": "Title Character Limit",
+      "description": "Check proposal title length",
+      "check_type": "title_length",
+      "parameters": {
+        "max_characters": 100
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Shorten title to 100 characters"
+    },
+    {
+      "id": "L009",
+      "category": "Limits",
+      "name": "Section Minimums",
+      "description": "Verify sections meet minimum requirements",
+      "check_type": "section_minimum",
+      "parameters": {
+        "min_words_per_section": 200
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Expand sections to meet minimum word count"
+    },
+    {
+      "id": "L010",
+      "category": "Limits",
+      "name": "Total Word Count",
+      "description": "Check overall word count if specified",
+      "check_type": "total_words",
+      "parameters": {
+        "min_words": 3000,
+        "max_words": 7500
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Adjust content to meet word count range"
+    },
+    {
+      "id": "A001",
+      "category": "Attachments",
+      "name": "IRS 501(c)(3) Letter",
+      "description": "Verify tax-exempt status documentation",
+      "check_type": "attachment_present",
+      "parameters": {
+        "name": "501c3_letter",
+        "required": true
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Include IRS 501(c)(3) determination letter"
+    },
+    {
+      "id": "A002",
+      "category": "Attachments",
+      "name": "Audited Financials",
+      "description": "Check for audited financial statements",
+      "check_type": "attachment_present",
+      "parameters": {
+        "name": "audited_financials",
+        "years_required": 2
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Attach last 2 years of audited financials"
+    },
+    {
+      "id": "A003",
+      "category": "Attachments",
+      "name": "Board List",
+      "description": "Verify board of directors list included",
+      "check_type": "attachment_present",
+      "parameters": {
+        "name": "board_list",
+        "required_info": [
+          "name",
+          "title",
+          "affiliation"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Include complete board of directors list"
+    },
+    {
+      "id": "A004",
+      "category": "Attachments",
+      "name": "Organizational Chart",
+      "description": "Check organizational chart is attached",
+      "check_type": "attachment_present",
+      "parameters": {
+        "name": "org_chart",
+        "required": true
+      },
+      "severity": "medium",
+      "auto_fixable": false,
+      "fix_instructions": "Attach current organizational chart"
+    },
+    {
+      "id": "A005",
+      "category": "Attachments",
+      "name": "Project Timeline",
+      "description": "Verify detailed timeline included",
+      "check_type": "attachment_present",
+      "parameters": {
+        "name": "timeline",
+        "format": [
+          "gantt",
+          "table"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Include detailed project timeline"
+    },
+    {
+      "id": "A006",
+      "category": "Attachments",
+      "name": "Evaluation Plan",
+      "description": "Check evaluation plan attachment",
+      "check_type": "attachment_present",
+      "parameters": {
+        "name": "evaluation_plan",
+        "required_elements": [
+          "metrics",
+          "methods",
+          "timeline"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Attach comprehensive evaluation plan"
+    },
+    {
+      "id": "A007",
+      "category": "Attachments",
+      "name": "Letters of Support",
+      "description": "Verify required support letters",
+      "check_type": "support_letters",
+      "parameters": {
+        "min_required": 3,
+        "from": [
+          "partners",
+          "beneficiaries",
+          "community"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Include letters from key stakeholders"
+    },
+    {
+      "id": "A008",
+      "category": "Attachments",
+      "name": "Budget Forms",
+      "description": "Check all budget forms completed",
+      "check_type": "budget_forms",
+      "parameters": {
+        "required_forms": [
+          "summary",
+          "detailed",
+          "indirect_costs"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Complete all required budget forms"
+    },
+    {
+      "id": "A009",
+      "category": "Attachments",
+      "name": "Resumes/CVs",
+      "description": "Verify key personnel resumes included",
+      "check_type": "resumes",
+      "parameters": {
+        "required_for": [
+          "project_director",
+          "key_staff"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Include resumes for all key personnel"
+    },
+    {
+      "id": "A010",
+      "category": "Attachments",
+      "name": "Signed Certifications",
+      "description": "Check all certifications are signed",
+      "check_type": "certifications",
+      "parameters": {
+        "required": [
+          "drug_free",
+          "lobbying",
+          "debarment"
+        ],
+        "signature": true
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Sign all required certification forms"
+    },
+    {
+      "id": "E001",
+      "category": "Eligibility",
+      "name": "Organization Type",
+      "description": "Verify organization meets type requirements",
+      "check_type": "org_type",
+      "parameters": {
+        "allowed_types": [
+          "501c3",
+          "school",
+          "government",
+          "tribal"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Confirm organization eligibility status"
+    },
+    {
+      "id": "E002",
+      "category": "Eligibility",
+      "name": "Geographic Location",
+      "description": "Check service area eligibility",
+      "check_type": "geography",
+      "parameters": {
+        "eligible_states": [
+          "all"
+        ],
+        "rural_requirement": false
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Verify service area meets requirements"
+    },
+    {
+      "id": "E003",
+      "category": "Eligibility",
+      "name": "Past Performance",
+      "description": "Verify no debarment or suspension",
+      "check_type": "performance",
+      "parameters": {
+        "check_sam": true,
+        "check_debarment": true
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Confirm good standing in SAM.gov"
+    },
+    {
+      "id": "E004",
+      "category": "Eligibility",
+      "name": "Match Requirement",
+      "description": "Check matching funds commitment",
+      "check_type": "matching",
+      "parameters": {
+        "match_percentage": 25,
+        "cash_required": false
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Document 25% matching funds"
+    },
+    {
+      "id": "E005",
+      "category": "Eligibility",
+      "name": "Target Population",
+      "description": "Verify serves eligible population",
+      "check_type": "population",
+      "parameters": {
+        "required_beneficiaries": [
+          "veterans",
+          "teachers",
+          "low_income"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Confirm target population eligibility"
+    },
+    {
+      "id": "E006",
+      "category": "Eligibility",
+      "name": "Partnership Requirements",
+      "description": "Check required partnerships in place",
+      "check_type": "partnerships",
+      "parameters": {
+        "min_partners": 2,
+        "required_types": [
+          "school",
+          "community_org"
+        ]
+      },
+      "severity": "high",
+      "auto_fixable": false,
+      "fix_instructions": "Document required partnerships"
+    },
+    {
+      "id": "E007",
+      "category": "Eligibility",
+      "name": "Budget Size",
+      "description": "Verify request within funding range",
+      "check_type": "budget_range",
+      "parameters": {
+        "min_request": 50000,
+        "max_request": 500000
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Adjust budget to allowable range"
+    },
+    {
+      "id": "S001",
+      "category": "Submission",
+      "name": "Deadline Compliance",
+      "description": "Verify submission before deadline",
+      "check_type": "deadline",
+      "parameters": {
+        "submission_time": "5:00 PM ET",
+        "buffer_hours": 24
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Submit 24 hours before deadline"
+    },
+    {
+      "id": "S002",
+      "category": "Submission",
+      "name": "File Format",
+      "description": "Check files in required format",
+      "check_type": "file_format",
+      "parameters": {
+        "allowed_formats": [
+          "PDF",
+          "DOC",
+          "DOCX"
+        ],
+        "max_size_mb": 25
+      },
+      "severity": "critical",
+      "auto_fixable": true,
+      "fix_instructions": "Convert files to PDF format"
+    },
+    {
+      "id": "S003",
+      "category": "Submission",
+      "name": "File Naming",
+      "description": "Verify file naming convention",
+      "check_type": "file_naming",
+      "parameters": {
+        "pattern": "OrgName_GrantProgram_Section_YYYY"
+      },
+      "severity": "medium",
+      "auto_fixable": true,
+      "fix_instructions": "Rename files per convention"
+    },
+    {
+      "id": "S004",
+      "category": "Submission",
+      "name": "Online Portal Registration",
+      "description": "Check registration in grants portal",
+      "check_type": "portal_registration",
+      "parameters": {
+        "required_systems": [
+          "Grants.gov",
+          "SAM.gov"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Complete portal registration"
+    },
+    {
+      "id": "S005",
+      "category": "Submission",
+      "name": "Signature Requirements",
+      "description": "Verify authorized signatures present",
+      "check_type": "signatures",
+      "parameters": {
+        "required_signatures": [
+          "authorized_official",
+          "project_director"
+        ]
+      },
+      "severity": "critical",
+      "auto_fixable": false,
+      "fix_instructions": "Obtain required signatures"
+    }
+  ]
+}
