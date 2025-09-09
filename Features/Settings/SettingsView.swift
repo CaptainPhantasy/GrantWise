@@ -20,81 +20,39 @@ struct ProfileView: View {
             List {
                 // User Profile Section
                 Section {
-                    HStack {
-                        Image(systemName: "person.crop.circle.fill")
-                            .font(.system(size: 60))
-                            .foregroundColor(.accentColor)
-                        
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(appState.currentUser?.fullName ?? "Grant Writer")
-                                .font(.title2)
-                                .fontWeight(.semibold)
-                            
-                            Text(appState.currentUser?.email ?? "user@example.com")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                            
-                            HStack {
-                                Image(systemName: "crown.fill")
-                                    .foregroundColor(.yellow)
-                                Text(purchaseManager.currentTier.displayName)
-                                    .font(.caption)
-                                    .fontWeight(.medium)
-                            }
-                        }
-                        
-                        Spacer()
-                    }
-                    .padding(.vertical, 8)
+                    ProfileHeaderView(
+                        user: appState.currentUser,
+                        currentTier: purchaseManager.currentTier,
+                        isSubscribed: purchaseManager.isSubscribed
+                    )
                 }
                 
                 // Quick Stats
-                Section("Statistics") {
-                    HStack {
-                        Label("Active Proposals", systemImage: "doc.text")
-                        Spacer()
-                        Text("\(appState.activeProposalsCount)")
-                            .foregroundColor(.secondary)
-                    }
-                    
-                    HStack {
-                        Label("Grants Applied", systemImage: "checkmark.circle")
-                        Spacer()
-                        Text("12")
-                            .foregroundColor(.secondary)
-                    }
-                    
-                    HStack {
-                        Label("Success Rate", systemImage: "chart.line.uptrend.xyaxis")
-                        Spacer()
-                        Text("67%")
-                            .foregroundColor(.green)
-                    }
+                Section {
+                    ProfileStatsGrid(
+                        activeProposals: appState.activeProposalsCount,
+                        grantsApplied: 12,
+                        successRate: 67,
+                        totalFunding: 450000
+                    )
+                } header: {
+                    Label("Your Impact", systemImage: "chart.bar.fill")
+                        .font(.headline)
+                        .foregroundColor(.primary)
                 }
                 
                 // Subscription
-                Section("Subscription") {
-                    Button(action: { showingSubscription = true }) {
-                        HStack {
-                            Label("Manage Subscription", systemImage: "creditcard")
-                            Spacer()
-                            if purchaseManager.isSubscribed {
-                                Text("Active")
-                                    .font(.caption)
-                                    .foregroundColor(.green)
-                            }
-                            Image(systemName: "chevron.right")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        }
-                    }
-                    
-                    if !purchaseManager.isSubscribed {
-                        Button(action: { showingSubscription = true }) {
-                            Label("Upgrade to Premium", systemImage: "star.fill")
-                                .foregroundColor(.accentColor)
-                        }
-                    }
+                Section {
+                    SubscriptionCard(
+                        isSubscribed: purchaseManager.isSubscribed,
+                        currentTier: purchaseManager.currentTier,
+                        onManageSubscription: { showingSubscription = true },
+                        onUpgrade: { showingSubscription = true }
+                    )
+                } header: {
+                    Label("Subscription", systemImage: "crown.fill")
+                        .font(.headline)
+                        .foregroundColor(.primary)
                 }
                 
                 // App Settings
@@ -170,8 +128,13 @@ struct ProfileView: View {
                 }
             }
             .navigationTitle("Profile")
+            .navigationBarTitleDisplayMode(.large)
             .sheet(isPresented: $showingSubscription) {
                 SubscriptionView()
+            }
+            .refreshable {
+                // Refresh user data and stats
+                await refreshUserData()
             }
         }
     }
@@ -184,6 +147,12 @@ struct ProfileView: View {
     
     private func signOut() {
         appState.signOut()
+    }
+    
+    private func refreshUserData() async {
+        // Simulate refresh
+        try? await Task.sleep(nanoseconds: 1_000_000_000)
+        // In real app, refresh user data from server
     }
 }
 
@@ -410,7 +379,7 @@ struct SubscriptionView: View {
                         
                         if let offering = purchaseManager.currentOffering {
                             ForEach(offering.availablePackages) { package in
-                                SubscriptionCard(package: package)
+                                PackageSubscriptionCard(package: package)
                             }
                         } else {
                             ProgressView()
@@ -478,7 +447,200 @@ struct CurrentSubscriptionCard: View {
     }
 }
 
+
+// MARK: - Enhanced Profile Components
+
+struct ProfileHeaderView: View {
+    let user: User?
+    let currentTier: SubscriptionTier
+    let isSubscribed: Bool
+    
+    var body: some View {
+        HStack(spacing: 16) {
+            // Enhanced avatar
+            ZStack {
+                Circle()
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.accentColor, Color.accentColor.opacity(0.6)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .frame(width: 72, height: 72)
+                
+                if let user = user, let initials = user.initials {
+                    Text(initials)
+                        .font(.title)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.white)
+                } else {
+                    Image(systemName: "person.fill")
+                        .font(.title)
+                        .foregroundColor(.white)
+                }
+                
+                if isSubscribed {
+                    Circle()
+                        .fill(Color.yellow)
+                        .frame(width: 24, height: 24)
+                        .overlay(
+                            Image(systemName: "crown.fill")
+                                .font(.caption)
+                                .foregroundColor(.white)
+                        )
+                        .offset(x: 26, y: -26)
+                }
+            }
+            
+            VStack(alignment: .leading, spacing: 6) {
+                Text(user?.fullName ?? "Grant Writer")
+                    .font(.title2)
+                    .fontWeight(.bold)
+                    .foregroundColor(.primary)
+                
+                Text(user?.email ?? "user@example.com")
+                    .font(.subheadline)
+                    .foregroundColor(.secondary)
+                
+                HStack(spacing: 8) {
+                    Image(systemName: isSubscribed ? "crown.fill" : "person.fill")
+                        .font(.caption)
+                        .foregroundColor(isSubscribed ? .yellow : .secondary)
+                    
+                    Text(currentTier.displayName)
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 3)
+                        .background(isSubscribed ? Color.yellow.opacity(0.2) : Color(.systemGray5))
+                        .foregroundColor(isSubscribed ? .yellow : .secondary)
+                        .cornerRadius(8)
+                }
+            }
+            
+            Spacer()
+        }
+        .padding(.vertical, 12)
+    }
+}
+
+struct ProfileStatsGrid: View {
+    let activeProposals: Int
+    let grantsApplied: Int
+    let successRate: Int
+    let totalFunding: Int
+    
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 2), spacing: 16) {
+            StatCard(
+                title: "Active Proposals",
+                value: "\(activeProposals)",
+                icon: "doc.text.fill",
+                color: .blue
+            )
+            
+            StatCard(
+                title: "Grants Applied",
+                value: "\(grantsApplied)",
+                icon: "checkmark.circle.fill",
+                color: .green
+            )
+            
+            StatCard(
+                title: "Success Rate",
+                value: "\(successRate)%",
+                icon: "chart.line.uptrend.xyaxis",
+                color: .orange
+            )
+            
+            StatCard(
+                title: "Total Funding",
+                value: formatCurrency(totalFunding),
+                icon: "dollarsign.circle.fill",
+                color: .purple
+            )
+        }
+        .padding(.vertical, 8)
+    }
+    
+    private func formatCurrency(_ amount: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = "USD"
+        formatter.maximumFractionDigits = 0
+        return formatter.string(from: NSNumber(value: amount)) ?? "$0"
+    }
+}
+
+
 struct SubscriptionCard: View {
+    let isSubscribed: Bool
+    let currentTier: SubscriptionTier
+    let onManageSubscription: () -> Void
+    let onUpgrade: () -> Void
+    
+    var body: some View {
+        VStack(spacing: 12) {
+            if isSubscribed {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Image(systemName: "crown.fill")
+                                .foregroundColor(.yellow)
+                            Text("Premium Active")
+                                .font(.headline)
+                                .fontWeight(.semibold)
+                        }
+                        
+                        Text("You have access to all premium features")
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    
+                    Spacer()
+                    
+                    Button(action: onManageSubscription) {
+                        Text("Manage")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                }
+                .padding(12)
+                .background(Color.yellow.opacity(0.1))
+                .cornerRadius(12)
+            } else {
+                VStack(spacing: 12) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Unlock Premium Features")
+                                .font(.headline)
+                                .fontWeight(.semibold)
+                            
+                            Text("Get unlimited AI assistance and advanced features")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                        
+                        Spacer()
+                    }
+                    
+                    Button(action: onUpgrade) {
+                        Label("Upgrade Now", systemImage: "star.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
+                }
+                .padding(12)
+                .background(Color.accentColor.opacity(0.1))
+                .cornerRadius(12)
+            }
+        }
+    }
+}
+
+struct PackageSubscriptionCard: View {
     let package: Package
     @StateObject private var purchaseManager = PurchaseManager.shared
     @State private var isPurchasing = false
@@ -535,6 +697,16 @@ struct SubscriptionCard: View {
         }
     }
 }
+
+// Extensions
+extension User {
+    var initials: String? {
+        let components = fullName.components(separatedBy: " ")
+        return components.compactMap { $0.first }.map(String.init).joined()
+    }
+}
+
+// SubscriptionTier already has displayName in the model, no extension needed
 
 // Import for StoreKit
 import StoreKit

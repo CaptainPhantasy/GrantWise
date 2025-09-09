@@ -27,6 +27,10 @@ class GrantDiscoveryViewModel: ObservableObject {
         }
     }
     
+    func clearFilters() {
+        filters = GrantFilters()
+    }
+    
     func filteredAndSortedGrants(searchText: String) -> [Grant] {
         var filtered = grants
         

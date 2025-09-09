@@ -10,7 +10,13 @@ struct GrantDiscoveryView: View {
         NavigationStack {
             ZStack {
                 if viewModel.grants.isEmpty && !viewModel.isLoading {
-                    EmptyStateView()
+                    EmptyStateView(
+                        title: "Discover Your Perfect Grants",
+                        message: "We'll find grants that match your organization's mission and goals. Try adjusting your search or filters to explore more opportunities.",
+                        systemImage: "sparkles.rectangle.stack",
+                        actionTitle: "Browse All Categories",
+                        action: { viewModel.clearFilters() }
+                    )
                 } else {
                     GrantListView(
                         grants: filteredGrants,
@@ -21,9 +27,7 @@ struct GrantDiscoveryView: View {
                 }
                 
                 if viewModel.isLoading {
-                    ProgressView("Finding grants for you...")
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                        .background(Color.black.opacity(0.3))
+                    LoadingOverlayView(message: "Finding grants for you...")
                 }
             }
             .navigationTitle("Discover Grants")
@@ -74,7 +78,7 @@ struct GrantListView: View {
     
     var body: some View {
         ScrollView {
-            LazyVStack(spacing: 12) {
+            LazyVStack(spacing: 16) {
                 ForEach(grants) { grant in
                     GrantCard(
                         grant: grant,
@@ -82,12 +86,13 @@ struct GrantListView: View {
                         onFavorite: { onFavorite(grant) }
                     )
                     .transition(.asymmetric(
-                        insertion: .scale.combined(with: .opacity),
-                        removal: .opacity
+                        insertion: .scale.combined(with: .opacity).combined(with: .move(edge: .bottom)),
+                        removal: .opacity.combined(with: .scale(scale: 0.8))
                     ))
                 }
             }
-            .padding()
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
         }
         .refreshable {
             await onRefresh()
@@ -165,11 +170,17 @@ struct GrantCard: View {
                 }
             }
         }
-        .padding()
+        .padding(16)
         .background(Color(.systemBackground))
-        .cornerRadius(12)
-        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
+        .cornerRadius(16)
+        .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 2)
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(Color(.systemGray5), lineWidth: 0.5)
+        )
         .onTapGesture(perform: onTap)
+        .scaleEffect(1.0)
+        .animation(.easeInOut(duration: 0.2), value: false)
     }
     
     private func daysUntilDeadline(_ deadline: Date) -> Int {
@@ -210,24 +221,59 @@ struct MatchScoreBadge: View {
 }
 
 struct EmptyStateView: View {
+    let title: String
+    let message: String
+    let systemImage: String
+    let actionTitle: String?
+    let action: (() -> Void)?
+    
+    init(title: String = "No Grants Found", 
+         message: String = "Try adjusting your filters or search criteria",
+         systemImage: String = "magnifyingglass.circle",
+         actionTitle: String? = nil,
+         action: (() -> Void)? = nil) {
+        self.title = title
+        self.message = message
+        self.systemImage = systemImage
+        self.actionTitle = actionTitle
+        self.action = action
+    }
+    
     var body: some View {
-        VStack(spacing: 20) {
-            Image(systemName: "magnifyingglass.circle")
-                .font(.system(size: 60))
-                .foregroundColor(.gray)
+        VStack(spacing: 24) {
+            VStack(spacing: 16) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 64, weight: .light))
+                    .foregroundStyle(.secondary.opacity(0.6))
+                    .symbolEffect(.pulse.byLayer, options: .repeating)
+                
+                VStack(spacing: 8) {
+                    Text(title)
+                        .font(.title2)
+                        .fontWeight(.semibold)
+                        .foregroundColor(.primary)
+                    
+                    Text(message)
+                        .font(.body)
+                        .foregroundColor(.secondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 32)
+                }
+            }
             
-            Text("No Grants Found")
-                .font(.title2)
-                .fontWeight(.semibold)
-            
-            Text("Try adjusting your filters or search criteria")
-                .font(.body)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
+            if let actionTitle = actionTitle, let action = action {
+                Button(action: action) {
+                    Label(actionTitle, systemImage: "arrow.clockwise")
+                        .frame(minWidth: 200)
+                }
+                .buttonStyle(.borderedProminent)
+                .controlSize(.large)
+            }
         }
-        .padding()
+        .padding(40)
     }
 }
+
 
 enum SortOption: String, CaseIterable {
     case deadline = "Deadline"

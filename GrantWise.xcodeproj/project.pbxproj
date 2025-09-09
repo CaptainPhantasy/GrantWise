@@ -156,6 +156,7 @@
 		F15AEDE9993D94409BFB3542 /* grpc.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 862C3563BAFE2F35E88B6DB9 /* grpc.xcframework */; };
 		F2CD9199EB155C7DA8B60412 /* grpcppWrapper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 867E39723D38788A558FCFFD /* grpcppWrapper.framework */; };
 		FA1BBDE5D01FBB909670D8DD /* GoogleDataTransport_GoogleDataTransport.bundle in Dependencies */ = {isa = PBXBuildFile; fileRef = 828F0D52E3186DD68192F6AF /* GoogleDataTransport_GoogleDataTransport.bundle */; };
+		FA296D47A8B37931DEF1DA8F /* CommonComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40F3024BB0A3C21AB4754A1 /* CommonComponents.swift */; };
 		FD03873C9FF16AA4475863FB /* CoreTelephony.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A35198BD3D978F0C09276A75 /* CoreTelephony.framework */; };
 		FD9275428B49AA64D52566BD /* Promises_FBLPromises.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 5C1D821A5399D7070FB9AAF2 /* Promises_FBLPromises.bundle */; };
 /* End PBXBuildFile section */
@@ -306,6 +307,7 @@
 		A2A4739A6677B0903DD58F51 /* gRPC_grpcppWrapper.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = gRPC_grpcppWrapper.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		A35198BD3D978F0C09276A75 /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/CoreTelephony.framework; sourceTree = DEVELOPER_DIR; };
 		A35AB9BB682BCFAF6976A0DE /* AIAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAssistantView.swift; sourceTree = "<group>"; };
+		A40F3024BB0A3C21AB4754A1 /* CommonComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonComponents.swift; sourceTree = "<group>"; };
 		A48219305A5A4C351E83672E /* Firebase_FirebaseInstallations.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Firebase_FirebaseInstallations.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		A6830348576D8E4485409837 /* Nuke.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Nuke.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A7D9DD6101F8F92B0F78CC03 /* abslWrapper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = abslWrapper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -802,6 +804,14 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		BB0052D80C05C64130A4D393 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A40F3024BB0A3C21AB4754A1 /* CommonComponents.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
 		BC3B3D03B8A71F58D2BDCF65 /* firebase-ios-sdk */ = {
 			isa = PBXGroup;
 			children = (
@@ -859,6 +869,7 @@
 				83C3A57D0D7C2D8CBEEF0220 /* Extensions */,
 				9848FA6A22588B6CE778FD1E /* Models */,
 				B940974CBE526C6658CD9B98 /* Services */,
+				BB0052D80C05C64130A4D393 /* Views */,
 			);
 			path = Core;
 			sourceTree = "<group>";
@@ -1028,6 +1039,7 @@
 				76E4346C81E9BB1F39A10429 /* OpenAIService.swift in Sources */,
 				63A4A614D6116720EA2045A8 /* PromptLibrary.swift in Sources */,
 				05ABF7352A1A8D9610B4B0BE /* PurchaseManager.swift in Sources */,
+				FA296D47A8B37931DEF1DA8F /* CommonComponents.swift in Sources */,
 				3E8BF801B70CE616EF5E475B /* TuistBundle+GrantWise.swift in Sources */,
 				5E4E9BD5707C169D7D392DBF /* TuistPlists+GrantWise.swift in Sources */,
 				A3D466A4E2768C3484E87441 /* AuthenticationView.swift in Sources */,
