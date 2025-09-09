@@ -206,21 +206,21 @@ extension Collaborator {
                 name: "Sarah Johnson",
                 email: "sarah@example.com",
                 role: .owner,
-                permissions: [.read, .write, .delete, .share, .export],
+                permissions: Set([.read, .write, .delete, .share, .export]),
                 lastActive: Date()
             ),
             Collaborator(
                 name: "Mike Chen",
                 email: "mike@example.com",
                 role: .editor,
-                permissions: [.read, .write, .export],
+                permissions: Set([.read, .write, .export]),
                 lastActive: Date().addingTimeInterval(-3600)
             ),
             Collaborator(
                 name: "Emily Davis",
                 email: "emily@example.com",
                 role: .reviewer,
-                permissions: [.read, .export],
+                permissions: Set([.read, .export]),
                 lastActive: Date().addingTimeInterval(-86400)
             )
         ]

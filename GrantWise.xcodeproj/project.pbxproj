@@ -86,6 +86,7 @@
 		747EB932EF47EBA342DEBC02 /* View+ErrorHandling.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1222872DA8546A45910860C /* View+ErrorHandling.swift */; };
 		7506201E615D256874C26ED4 /* OnboardingFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09DD03B0C160BE9A8845F6CF /* OnboardingFlow.swift */; };
 		75E0ECEB901DB15F032FE41D /* CircularProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8CB6F2CE9D458905E25784 /* CircularProgressView.swift */; };
+		765BE3A62F85F6ED559740D6 /* AIAssistantView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A35AB9BB682BCFAF6976A0DE /* AIAssistantView.swift */; };
 		76E4346C81E9BB1F39A10429 /* OpenAIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF35C63B092CB4E9027DE14E /* OpenAIService.swift */; };
 		7A7CFAD8F1B8D4F2C799DC26 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 6160E105F9A99878CEF36D85 /* libz.tbd */; };
 		7BFC27EB76982DB3A5DF07AC /* User.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5AE4128A2E687481AFCD658 /* User.swift */; };
@@ -132,6 +133,7 @@
 		CB7FF2563C246DABA8BEA26B /* abseil_abslWrapper.bundle in Resources */ = {isa = PBXBuildFile; fileRef = 112C608C97DB62892B368CA4 /* abseil_abslWrapper.bundle */; };
 		D24C68EC69F3011B27FDB887 /* Nuke.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6830348576D8E4485409837 /* Nuke.framework */; };
 		D2BB17850C31E3FA95AA89CA /* Security.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 43C170502809C52F13122AC8 /* Security.framework */; };
+		D3FA579437596FA7706C9089 /* GrantDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0EAF7582D38ACE3805FE52 /* GrantDetailView.swift */; };
 		D48891610646C406B395C2D3 /* FirebaseAnalyticsWrapper.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 6719BE527EDDEB9F74BDE6C0 /* FirebaseAnalyticsWrapper.framework */; };
 		D72E2577B96B50FBD603C3E5 /* GoogleAppMeasurement.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = AE4B57B30DD376F7BCA36AD6 /* GoogleAppMeasurement.xcframework */; };
 		D749BB4A93328EF68B5ABDA4 /* gRPC_grpcppWrapper.bundle in Resources */ = {isa = PBXBuildFile; fileRef = A2A4739A6677B0903DD58F51 /* gRPC_grpcppWrapper.bundle */; };
@@ -303,9 +305,11 @@
 		A09A8495DFF42DD5D988B8BE /* leveldb.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = leveldb.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2A4739A6677B0903DD58F51 /* gRPC_grpcppWrapper.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = gRPC_grpcppWrapper.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		A35198BD3D978F0C09276A75 /* CoreTelephony.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreTelephony.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk/System/Library/Frameworks/CoreTelephony.framework; sourceTree = DEVELOPER_DIR; };
+		A35AB9BB682BCFAF6976A0DE /* AIAssistantView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIAssistantView.swift; sourceTree = "<group>"; };
 		A48219305A5A4C351E83672E /* Firebase_FirebaseInstallations.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Firebase_FirebaseInstallations.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
 		A6830348576D8E4485409837 /* Nuke.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Nuke.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A7D9DD6101F8F92B0F78CC03 /* abslWrapper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = abslWrapper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0EAF7582D38ACE3805FE52 /* GrantDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GrantDetailView.swift; sourceTree = "<group>"; };
 		ABF86A4E97FDAF49DCE791F7 /* grpcWrapper.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = grpcWrapper.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AE4B57B30DD376F7BCA36AD6 /* GoogleAppMeasurement.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = GoogleAppMeasurement.xcframework; sourceTree = "<group>"; };
 		AE97A15E32F394CF85EC25E5 /* GoogleUtilities_GoogleUtilities_Logger.bundle */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GoogleUtilities_GoogleUtilities_Logger.bundle; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -532,6 +536,7 @@
 		5A1B8A6839912591F087D274 /* GrantDiscovery */ = {
 			isa = PBXGroup;
 			children = (
+				AA0EAF7582D38ACE3805FE52 /* GrantDetailView.swift */,
 				4B6D6E474EC459E3159E21B0 /* GrantDiscoveryView.swift */,
 				49B51D7B74E7F767D8467357 /* GrantDiscoveryViewModel.swift */,
 			);
@@ -870,6 +875,7 @@
 		FC9F1661AFC8EF9350309254 /* ProposalWorkspace */ = {
 			isa = PBXGroup;
 			children = (
+				A35AB9BB682BCFAF6976A0DE /* AIAssistantView.swift */,
 				717CA45CD29A85D44C59D434 /* NewProposalView.swift */,
 				E9E1E9CA2DCCCAE926A91F9C /* ProposalsListView.swift */,
 				2759773A10534A32C4D88DAA /* ProposalsViewModel.swift */,
@@ -1029,9 +1035,11 @@
 				350F0220DE890B047AD82F6C /* ComplianceCheckView.swift in Sources */,
 				05D5320AF4BD9AC42EBA5B0F /* ComplianceCheckViewModel.swift in Sources */,
 				75E0ECEB901DB15F032FE41D /* CircularProgressView.swift in Sources */,
+				D3FA579437596FA7706C9089 /* GrantDetailView.swift in Sources */,
 				53EC7A7E6620F16315EF4E11 /* GrantDiscoveryView.swift in Sources */,
 				044ABE21CA47C704BE403BCA /* GrantDiscoveryViewModel.swift in Sources */,
 				7506201E615D256874C26ED4 /* OnboardingFlow.swift in Sources */,
+				765BE3A62F85F6ED559740D6 /* AIAssistantView.swift in Sources */,
 				37DEEAAB22ADEE0DF693F4DF /* NewProposalView.swift in Sources */,
 				E9841410F58A4B96C15D7B5C /* ProposalWorkspaceView.swift in Sources */,
 				91E3823799ABCC62613EB27E /* ProposalWorkspaceViewModel.swift in Sources */,

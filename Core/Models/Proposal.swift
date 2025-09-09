@@ -116,6 +116,21 @@ struct ProposalSection: Identifiable, Codable {
         self.lastEditedBy = lastEditedBy
         self.lastEditedDate = lastEditedDate
     }
+    
+    static func defaultSections() -> [ProposalSection] {
+        [
+            ProposalSection(title: "Project Description", type: .projectDescription, isRequired: true, wordLimit: 500),
+            ProposalSection(title: "Needs Statement", type: .needsStatement, isRequired: true, wordLimit: 300),
+            ProposalSection(title: "Goals and Objectives", type: .goals, isRequired: true, wordLimit: 400),
+            ProposalSection(title: "Methodology", type: .methodology, isRequired: true, wordLimit: 600),
+            ProposalSection(title: "Evaluation", type: .evaluation, isRequired: true, wordLimit: 400),
+            ProposalSection(title: "Budget", type: .budget, isRequired: true, wordLimit: 500),
+            ProposalSection(title: "Sustainability", type: .sustainability, isRequired: false, wordLimit: 300),
+            ProposalSection(title: "Timeline", type: .timeline, isRequired: true, wordLimit: 300),
+            ProposalSection(title: "Personnel", type: .personnel, isRequired: false, wordLimit: 400),
+            ProposalSection(title: "Organization Background", type: .organization, isRequired: true, wordLimit: 400)
+        ]
+    }
 }
 
 enum ProposalStatus: String, CaseIterable, Codable {
@@ -161,10 +176,10 @@ enum CollaboratorRole: String, CaseIterable, Codable {
     case viewer = "Viewer"
 }
 
-enum Permission: String, Codable {
-    case read = "Read"
-    case write = "Write"
-    case delete = "Delete"
-    case share = "Share"
-    case export = "Export"
+enum Permission: String, CaseIterable, Codable {
+    case read = "View proposals"
+    case write = "Edit proposals"
+    case delete = "Delete proposals"
+    case share = "Share proposals"
+    case export = "Export proposals"
 }
